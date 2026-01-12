@@ -35,3 +35,9 @@ As we can see on tinyobjloader's GitHub page, it uses CMake as build system. But
 > But, in order to possibly use the library in a more controlled and portable way, we decided to include the source files directly in our project.
 
 And because `tinyobjloader` is continiously updated, we will use git submodules to be able to easily update the library in our project.
+
+### Git Submodule Addition
+
+- Added tinyobjloader as a git submodule to the project repository.
+
+> First good point for the library: tinyobjloader is a single-header library, which means we only need to include one header file to use it. This simplifies the integration process significantly.
