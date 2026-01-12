@@ -34,4 +34,21 @@ This library will be confronted with others like [Assimp](https://github.com/ass
 
 ## Getting Started
 
-*WIP*
+### Building the Project
+
+To build the project you only need to run:
+
+```bash
+./build.sh
+```
+
+This will create a `build/` directory and compile the project using `cmake`.
+
+### Running the Project
+
+To run the compiled project, navigate to the `build/` directory and execute the binary:
+
+```bash
+cd build
+./tinyobjloader-poc
+```
