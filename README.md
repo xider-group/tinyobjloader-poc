@@ -8,6 +8,8 @@ This library will be confronted with others like [Assimp](https://github.com/ass
 
 > **Note:** This is a proof of concept (PoC) project and is not intended for production use. So after this PoC done, it will be archived.
 
+Please refer to the [REPORT.md](REPORT.md) file for a detailed log of the development process, challenges faced, and solutions implemented.
+
 ## Evaluation Criteria
 
 ### Features
