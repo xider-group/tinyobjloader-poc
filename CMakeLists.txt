@@ -14,6 +14,8 @@ FetchContent_MakeAvailable(VulkanBase)
 
 set(TINYOBJLOADER_HEADERS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/tinyobjloader")
 
+set(SHADERS_PATH "${VulkanBase_SOURCE_DIR}/compiled_shaders")
+
 # Automatically discover and add all usecases subdirectories
 file(GLOB USECASES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/usecases/*)
 foreach(dir ${USECASES})
