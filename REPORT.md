@@ -89,3 +89,22 @@ And in this repository, we will refactor the codebase to separate the core Vulka
 So we will fetch this new repository as a dependency into our tinyobjloader POC repository.
 Then, we will create a new usecase in the `src/usecases` folder of the tinyobjloader POC repository,
 and implement the tinyobjloader integration there, for each usecase.
+
+## Day 3: First Usecases - Reproduce the Vulkan Tutorial example
+
+- Time Spent: 2 hours
+
+While trying to make the first usecase working, I faced several challenges related to Vulkan Base setup and tinyobjloader integration.
+
+However it is done now ! But...
+
+### Challenge Faced
+
+In the Vulkan Base repository, we use a macro `TEXTURE_PATH` to define the path to the textures used in the examples.
+This macro was initially set up for a specific project structure, and when integrating tinyobjloader,
+
+But we can not redefine a macro from an other project directly. So we had to find a workaround for this.
+We decided to modify the Vulkan Base code to accept a texture path as a parameter,
+allowing us to specify the correct path when initializing the Vulkan Base in our tinyobjloader POC project.
+
+-> We will simply pass the path to the texture file when initializing Vulkan Base in our tinyobjloader POC project. And maybe later when we will need multiple textures, we will refactor Vulkan Base to handle multiple texture paths more elegantly.
