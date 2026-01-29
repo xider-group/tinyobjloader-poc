@@ -22,3 +22,23 @@ target_include_directories(${PROJECT_NAME}
         $<BUILD_INTERFACE:${VULKANBASE_HEADERS_DIR}>
         $<INSTALL_INTERFACE:include>
 )
+
+# Copy shaders from ${SHADERS_PATH} to build directory
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    ${SHADERS_PATH}
+    $<TARGET_FILE_DIR:${PROJECT_NAME}>/compiled_shaders
+)
+
+# Copy models and textures to build directory
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    ${CMAKE_CURRENT_SOURCE_DIR}/models
+    $<TARGET_FILE_DIR:${PROJECT_NAME}>/models
+)
+
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    ${CMAKE_CURRENT_SOURCE_DIR}/textures
+    $<TARGET_FILE_DIR:${PROJECT_NAME}>/textures
+)
