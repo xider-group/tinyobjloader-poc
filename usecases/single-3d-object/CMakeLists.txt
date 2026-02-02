@@ -1,27 +1,17 @@
 cmake_minimum_required(VERSION 3.10)
 
-project(tiny-obj-loader-single-3d-object)
+get_filename_component(CURRENT_DIR_NAME ${CMAKE_CURRENT_SOURCE_DIR} NAME)
+
+project(${CURRENT_DIR_NAME})
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-include_directories(headers ${TINYOBJLOADER_HEADERS_DIR})
+file(GLOB_RECURSE SOURCES "main.cpp")
 
-set(VULKANBASE_HEADERS_DIR ${VulkanBase_SOURCE_DIR}/headers)
+add_executable(${PROJECT_NAME} ${SOURCES})
 
-file(GLOB_RECURSE SOURCES "sources/*.cpp" "main.cpp")
-file(GLOB_RECURSE HEADERS "headers/*.hpp")
-
-add_executable(${PROJECT_NAME} ${SOURCES} ${HEADERS})
-
-target_link_libraries(${PROJECT_NAME} PUBLIC VulkanBase)
-
-# Configure public interface
-target_include_directories(${PROJECT_NAME}
-    PUBLIC
-        $<BUILD_INTERFACE:${VULKANBASE_HEADERS_DIR}>
-        $<INSTALL_INTERFACE:include>
-)
+target_link_libraries(${PROJECT_NAME} PUBLIC tinyobjloader-poc-base)
 
 # Copy shaders from ${SHADERS_PATH} to build directory
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
