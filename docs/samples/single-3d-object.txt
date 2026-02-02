@@ -1,0 +1,3 @@
+Loaded model 'models/tutorial_example.obj' in 8 ms.
+Processed model data in 4 ms.
+Total mesh vertex count: 11484
