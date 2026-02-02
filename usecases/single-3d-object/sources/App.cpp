@@ -10,6 +10,11 @@
 #define TINYOBJLOADER_IMPLEMENTATION
 #include <tiny_obj_loader.h>
 
+#undef MODEL_PATH
+#define MODEL_PATH "models/tutorial_example.obj"
+
+#undef TEXTURE_PATH
+#define TEXTURE_PATH "models/tutorial_example.png"
 
 App::App()
 {
@@ -22,10 +27,22 @@ App::App()
     _appVersion = new Version(version._major, version._minor, version._patch);
     _engineName = engineName;
     _engineVersion = new Version(engineVersion._major, engineVersion._minor, engineVersion._patch);
+
+    _textureFolderPath = "textures/";
 }
 
 App::~App()
 {
+    std::string cwd = std::filesystem::current_path();
+    std::string usecaseName = cwd.substr(cwd.find_last_of("/\\") + 1);
+    std::ofstream debugFile(usecaseName + ".txt", std::ios::out);
+
+    if (debugFile.is_open()) {
+        debugFile << _debugMessage;
+        debugFile.close();
+    }
+
+    std::cout << "Debug log saved to '" << usecaseName << ".txt'" << std::endl;
 }
 
 void App::loadModel()
@@ -36,10 +53,19 @@ void App::loadModel()
     std::string warn, err;
     std::unordered_map<Vertex, uint32_t> uniqueVertices{};
 
+    uint32_t meshVertexCount = 0;
+    auto start = std::chrono::system_clock::now();
+
     if (!tinyobj::LoadObj(&attrib, &shapes, &materials, &warn, &err, MODEL_PATH)) {
         throw std::runtime_error(warn + err);
     }
 
+    auto end = std::chrono::system_clock::now();
+    auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+
+    debug("Loaded model '" MODEL_PATH "' in " + std::to_string(duration) + " ms.", true);
+
+    start = std::chrono::system_clock::now();
     for (const auto& shape : shapes) {
         for (const auto& index : shape.mesh.indices) {
             Vertex vertex{};
@@ -69,5 +95,27 @@ void App::loadModel()
 
             _indices.push_back(uniqueVertices[vertex]);
         }
+        meshVertexCount += static_cast<uint32_t>(shape.mesh.indices.size());
+    }
+    end = std::chrono::system_clock::now();
+    duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+
+    debug("Processed model data in " + std::to_string(duration) + " ms.", true);
+    debug("Total mesh vertex count: " + std::to_string(meshVertexCount), true);
+}
+
+void App::debug(const std::string &message, bool enableRuntimeLog)
+{
+    if (enableRuntimeLog) {
+        auto now = std::chrono::system_clock::now();
+        auto time = std::chrono::system_clock::to_time_t(now);
+
+        std::cout << "[DEBUG] " << std::ctime(&time) << message << std::endl;
+    }
+
+    if (_debugMessage.empty()) {
+        _debugMessage = message;
+    } else {
+        _debugMessage += "\n" + message;
     }
 }

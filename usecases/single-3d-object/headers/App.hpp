@@ -9,10 +9,6 @@
 
 #include <AApp.hpp>
 
-#define MODEL_PATH "resources/models/tutorial_example.obj"
-#define TEXTURE_PATH "resources/textures/tutorial_example.png"
-
-
 class App : public etib::AApp
 {
 public:
@@ -20,4 +16,9 @@ public:
     ~App();
 
     void loadModel() override;
+
+    void debug(const std::string &message, bool enableRuntimeLog = false);
+
+    private:
+        std::string _debugMessage;
 };
