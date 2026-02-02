@@ -14,7 +14,7 @@
 class App : public etib::AApp
 {
 public:
-    App();
+    App(const std::string &usecaseName);
     ~App();
 
     void loadModel() override;

@@ -9,7 +9,10 @@
 
 int main(void)
 {
-	App app;
+	std::string cwd = std::filesystem::current_path();
+	std::string usecaseName = cwd.substr(cwd.find_last_of("/\\") + 1);
+
+	App app(usecaseName);
 
 	try {
 		app.run();

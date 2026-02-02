@@ -23,9 +23,9 @@ size_t getMemoryUsageKB()
     return usage.ru_maxrss; // en KB
 }
 
-App::App()
+App::App(const std::string &usecaseName)
 {
-    std::string appName = "TinyObjLoader Single 3D Object";
+    std::string appName = "TinyObjLoader - PoC - " + usecaseName;
     Version version(1, 0, 0);
     std::string engineName = "No Engine";
     Version engineVersion(1, 0, 0);
