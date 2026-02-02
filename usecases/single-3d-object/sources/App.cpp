@@ -16,6 +16,13 @@
 #undef TEXTURE_PATH
 #define TEXTURE_PATH "models/tutorial_example.png"
 
+size_t getMemoryUsageKB()
+{
+    rusage usage{};
+    getrusage(RUSAGE_SELF, &usage);
+    return usage.ru_maxrss; // en KB
+}
+
 App::App()
 {
     std::string appName = "TinyObjLoader Single 3D Object";
@@ -56,9 +63,15 @@ void App::loadModel()
     uint32_t meshVertexCount = 0;
     auto start = std::chrono::system_clock::now();
 
+    auto memBefore = getMemoryUsageKB();
     if (!tinyobj::LoadObj(&attrib, &shapes, &materials, &warn, &err, MODEL_PATH)) {
         throw std::runtime_error(warn + err);
     }
+    auto memAfter = getMemoryUsageKB();
+
+    std::string memInKB = std::to_string(memAfter - memBefore) + " KB";
+    std::string memInMB = std::to_string((memAfter - memBefore) / 1024.0) + " MB";
+    debug("Memory used to load model: " + memInKB + " (" + memInMB + ")", true);
 
     auto end = std::chrono::system_clock::now();
     auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
@@ -66,6 +79,7 @@ void App::loadModel()
     debug("Loaded model '" MODEL_PATH "' in " + std::to_string(duration) + " ms.", true);
 
     start = std::chrono::system_clock::now();
+    memBefore = getMemoryUsageKB();
     for (const auto& shape : shapes) {
         for (const auto& index : shape.mesh.indices) {
             Vertex vertex{};
@@ -97,9 +111,14 @@ void App::loadModel()
         }
         meshVertexCount += static_cast<uint32_t>(shape.mesh.indices.size());
     }
+    memAfter = getMemoryUsageKB();
     end = std::chrono::system_clock::now();
     duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
 
+    memInKB = std::to_string(memAfter - memBefore) + " KB";
+    memInMB = std::to_string((memAfter - memBefore) / 1024.0) + " MB";
+
+    debug("Processed model data memory usage: " + memInKB + " (" + memInMB + ")", true);
     debug("Processed model data in " + std::to_string(duration) + " ms.", true);
     debug("Total mesh vertex count: " + std::to_string(meshVertexCount), true);
 }

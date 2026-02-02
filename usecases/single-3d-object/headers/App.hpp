@@ -9,6 +9,8 @@
 
 #include <AApp.hpp>
 
+#include <sys/resource.h>
+
 class App : public etib::AApp
 {
 public:
@@ -21,4 +23,5 @@ public:
 
     private:
         std::string _debugMessage;
+
 };
