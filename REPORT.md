@@ -23,7 +23,7 @@ It will be updated each time we work on the project to ensure that all changes a
 
 ## Day 1: Project Initialization
 
-- Time Spent: 3 hour
+- Time Spent: 3 hour (mostly working on the Vulkan poc project setup)
 
 ### Build System Setup
 
@@ -92,7 +92,7 @@ and implement the tinyobjloader integration there, for each usecase.
 
 ## Day 3: First Usecases - Reproduce the Vulkan Tutorial example
 
-- Time Spent: 2 hours
+- Time Spent: 1 hours
 
 While trying to make the first usecase working, I faced several challenges related to Vulkan Base setup and tinyobjloader integration.
 
@@ -108,3 +108,23 @@ We decided to modify the Vulkan Base code to accept a texture path as a paramete
 allowing us to specify the correct path when initializing the Vulkan Base in our tinyobjloader POC project.
 
 -> We will simply pass the path to the texture file when initializing Vulkan Base in our tinyobjloader POC project. And maybe later when we will need multiple textures, we will refactor Vulkan Base to handle multiple texture paths more elegantly.
+
+## Day 4: Refactoring (again) the Vulkan Base repository
+
+- Time Spent: 1 hour
+
+Here we simply based on what we already did for evan, and refactored the Vulkan Base repository. We also found that we
+forget about making the `_mipLevels` property as a map instead of a single value, to be able to handle multiple textures with different mip levels in the same project, so we created an issue in evan.
+
+Now we are able to pass multiple texture paths when initializing Vulkan Base, and specify different mip levels for each texture.
+-> So we can try now !
+
+And it works perfectly ! We are now able to load and display a 3D object using tinyobjloader in our Vulkan POC project.
+
+Now we have to find out how to measure the performance of tinyobjloader in this context.
+
+We logs the time taken to load and process the model data using `std::chrono` library.
+
+I think we will probably use the same codebase for the next usecases, it will be only the model file that will change.
+
+We reported the samples used and the loading times in the debug log file generated at the end of the application execution, it is stored in `docs/samples/` folder.
