@@ -111,7 +111,7 @@ allowing us to specify the correct path when initializing the Vulkan Base in our
 
 ## Day 4: Refactoring (again) the Vulkan Base repository
 
-- Time Spent: 1 hour
+- Time Spent: 3 hours
 
 Here we simply based on what we already did for evan, and refactored the Vulkan Base repository. We also found that we
 forget about making the `_mipLevels` property as a map instead of a single value, to be able to handle multiple textures with different mip levels in the same project, so we created an issue in evan.
@@ -128,3 +128,59 @@ We logs the time taken to load and process the model data using `std::chrono` li
 I think we will probably use the same codebase for the next usecases, it will be only the model file that will change.
 
 We reported the samples used and the loading times in the debug log file generated at the end of the application execution, it is stored in `docs/samples/` folder.
+
+### Memory Usage Measurement
+
+To measure memory usage, we implemented a function to get the current memory usage of the application in kilobytes.
+
+### Testing simplification
+
+As we have a solid base now, we will move the base code and simply implement different main files for each usecase, reusing the same base code.
+
+### Next Steps
+
+Now we can search for more complex 3D models to test tinyobjloader's performance and capabilities further.
+
+Examples:
+- [Cryptek Sponza](https://github.com/jimmiebergmann/Sponza)
+- [Bistro Scene](https://github.com/zeux/niagara_bistro)
+- [San Miguel (download from)](https://casual-effects.com/data/index.html)
+
+I think with these models, we can cover a wide range of scenarios and evaluate tinyobjloader's performance effectively.\
+
+### cryptek-sponza usecase
+
+So before working on it, we first simplified again the base code, so we do not have to specify the model path in the code anymore.
+
+We now simply load the first model found in the `models/` folder.
+
+But for the cryptek-sponza usecase, we will directly copy the sponza model into the `models/` folder using cmake post-build commands.
+
+But it does not seems to work... We have to check that.
+
+It is like stb_image can not read the .tga texture files, so we had debug logs showing when an error occurs, which file it is.
+
+So after investigating, we found that it was simply a .db file (originally in the sponza textures folder) that was trying to be loaded as a texture.
+
+Now it works ! But not really, it seems that the descriptor set creation fails for some reason... We have to check that.
+
+## Day 5: Fix cryptek-sponza usecase
+
+- Time Spent: 4 hours (mostly working on VulkanBase repository)
+
+### Debugging Descriptor Set Creation Failure
+
+We finally found the issue causing the descriptor set creation failure in the cryptek-sponza usecase.
+
+So basically, we did not understood that in Vulkan, each descriptor set layout must match the resources used in the shaders.
+In our case, the sponza model uses multiple textures, so we had to create a descriptor set layout that can handle multiple combined image samplers.
+We modified the Vulkan Base repository to support multiple textures in the descriptor set layout.
+This involved updating the descriptor sets creation code to include multiple bindings for combined image samplers,
+as well as ensuring that the shaders are correctly set up to use these multiple textures.
+
+After making these changes, we were able to successfully create the descriptor sets for the cryptek-sponza usecase, and the model rendered correctly with all its textures applied.
+
+### Performance Measurement
+
+We ran the cryptek-sponza usecase and recorded the loading time and memory usage for the model.
+
