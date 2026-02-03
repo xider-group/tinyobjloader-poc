@@ -22,13 +22,14 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
 
 # Copy models and textures to build directory
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${CMAKE_CURRENT_SOURCE_DIR}/models
-    $<TARGET_FILE_DIR:${PROJECT_NAME}>/models
+    COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:${PROJECT_NAME}>/models
+    COMMAND ${CMAKE_COMMAND} -E copy
+    ${CMAKE_CURRENT_SOURCE_DIR}/Sponza/sponza.obj
+    $<TARGET_FILE_DIR:${PROJECT_NAME}>/models/sponza.obj
 )
 
+file(GLOB TGA_FILES "${CMAKE_CURRENT_SOURCE_DIR}/Sponza/textures/*.tga")
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    ${CMAKE_CURRENT_SOURCE_DIR}/textures
-    $<TARGET_FILE_DIR:${PROJECT_NAME}>/textures
+    COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:${PROJECT_NAME}>/textures
+    COMMAND ${CMAKE_COMMAND} -E copy ${TGA_FILES} $<TARGET_FILE_DIR:${PROJECT_NAME}>/textures
 )
