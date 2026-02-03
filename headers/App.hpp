@@ -23,5 +23,6 @@ public:
 
     private:
         std::string _debugMessage;
+        std::string _modelPath;
 
 };

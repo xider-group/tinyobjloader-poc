@@ -10,11 +10,6 @@
 #define TINYOBJLOADER_IMPLEMENTATION
 #include <tiny_obj_loader.h>
 
-#undef MODEL_PATH
-#define MODEL_PATH "models/tutorial_example.obj"
-
-#undef TEXTURE_PATH
-#define TEXTURE_PATH "models/tutorial_example.png"
 
 size_t getMemoryUsageKB()
 {
@@ -36,6 +31,10 @@ App::App(const std::string &usecaseName)
     _engineVersion = new Version(engineVersion._major, engineVersion._minor, engineVersion._patch);
 
     _textureFolderPath = "textures/";
+
+    auto modelsFolderContent = std::filesystem::directory_iterator("models/");
+    std::cout << "Loading model from path: " << _modelPath << std::endl;
+    _modelPath = "models/" + modelsFolderContent->path().filename().string();
 }
 
 App::~App()
@@ -64,7 +63,7 @@ void App::loadModel()
     auto start = std::chrono::system_clock::now();
 
     auto memBefore = getMemoryUsageKB();
-    if (!tinyobj::LoadObj(&attrib, &shapes, &materials, &warn, &err, MODEL_PATH)) {
+    if (!tinyobj::LoadObj(&attrib, &shapes, &materials, &warn, &err, _modelPath.c_str())) {
         throw std::runtime_error(warn + err);
     }
     auto memAfter = getMemoryUsageKB();
@@ -76,7 +75,7 @@ void App::loadModel()
     auto end = std::chrono::system_clock::now();
     auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
 
-    debug("Loaded model '" MODEL_PATH "' in " + std::to_string(duration) + " ms.", true);
+    debug("Loaded model '" + _modelPath + "' in " + std::to_string(duration) + " ms.", true);
 
     start = std::chrono::system_clock::now();
     memBefore = getMemoryUsageKB();
