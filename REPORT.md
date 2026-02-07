@@ -184,3 +184,32 @@ After making these changes, we were able to successfully create the descriptor s
 
 We ran the cryptek-sponza usecase and recorded the loading time and memory usage for the model.
 
+## Day 6: Last usecases
+
+- Time Spent: 0.5 hours
+
+### bistro-scene usecase
+
+We talk about the bistro-scene usecase. But it seems that the model is in .gltf format, so we can not use tinyobjloader to load it. (Mayber tinygltf could be a good alternative to test later ?)
+
+### san-miguel usecase
+
+For this usecase, we had to download the san-miguel model from the Casual Effects website. It is not in the repository directly because of its size (around 0.5 GB).
+
+So we downloaded it manually, and extracted the contents into the `models/san-miguel/` folder in our project.
+
+-> Here is the [download link](https://casual-effects.com/g3d/data10/research/model/San_Miguel/San_Miguel.zip).
+
+For this usecase, we will use only the main model file, not the low-poly or the ultra-high-poly versions.
+
+It works perfectly, we are able to load and display the san-miguel model using tinyobjloader in our Vulkan POC project.
+
+## Conclusion
+
+I think 3 usecases are enough to evaluate the performance of tinyobjloader in different scenarios.
+We have successfully integrated tinyobjloader into our Vulkan POC project and tested it with multiple complex 3D models.
+
+You will find in the `docs/samples/` folder the debug log files generated for each usecase,
+containing the loading times and memory usage measurements for each model.
+
+You will also find in the `docs/RESULT.md` file a summary of the performance measurements for each usecase, and also the features supported by tinyobjloader that we identified during our testing.
