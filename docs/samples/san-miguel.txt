@@ -1,0 +1,5 @@
+Memory used to load model: 619790336 KB (605264.000000 MB)
+Loaded model 'models/san-miguel.obj' in 33745 ms.
+Processed model data memory usage: 1161543680 KB (1134320.000000 MB)
+Processed model data in 24001 ms.
+Total mesh vertex count: 29942097
