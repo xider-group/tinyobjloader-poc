@@ -186,7 +186,7 @@ We ran the cryptek-sponza usecase and recorded the loading time and memory usage
 
 ## Day 6: Last usecases
 
-- Time Spent: 0.5 hours
+- Time Spent: 1.5 hours
 
 ### bistro-scene usecase
 
@@ -213,3 +213,7 @@ You will find in the `docs/samples/` folder the debug log files generated for ea
 containing the loading times and memory usage measurements for each model.
 
 You will also find in the `docs/RESULT.md` file a summary of the performance measurements for each usecase, and also the features supported by tinyobjloader that we identified during our testing.
+
+## Next Steps
+
+We could monitor the stack/heap memory usage during the model loading process for more detailed insights.
